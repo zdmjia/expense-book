@@ -1,5 +1,6 @@
 
-import java.awt.geom.RoundRectangle2D;
+import model.Record;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 

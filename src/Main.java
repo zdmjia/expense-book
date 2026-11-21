@@ -54,7 +54,7 @@ public class Main {
                     for (int i = 0; i < records.size(); ++i) {
 
                         System.out.printf("%2d %-8s %8.2f %s%n",
-                                i + 1, records.get(i).getType(), records.get(i).getAmount(), records.get(i).getNote());
+                                records.get(i).getId(), records.get(i).getType(), records.get(i).getAmount(), records.get(i).getNote());
                         total += records.get(i).getAmount();
                     }
                     System.out.printf("总金额：%.2f%n", total);
@@ -64,34 +64,40 @@ public class Main {
                     for (int i = 0; i < records.size(); ++i) {
                         Record r = records.get(i);
                         System.out.printf("%2d %-8s %8.2f %s%n",
-                                i + 1, r.getType(), r.getAmount(), r.getNote());
+                                r.getId(), r.getType(), r.getAmount(), r.getNote());
                     }
                     while (true) {
                         if (records.size() == 0) {
                             System.out.println("没有数据，返回主界面");
                             break;
                         }
-                        System.out.println("请输入要删除的序号：");
+                        System.out.println("请输入要删除的编号：");
                         String indexText = inport.nextLine();
 
                         try {
-                            int index = Integer.parseInt(indexText);
-
-                            if (index >= records.size() + 1 || index <= 0) {
-                                System.out.println("没有这一条");
-                                continue;
-                            } else {
-                                records.remove(index - 1);
-                                System.out.println("删除成功");
-                                if (records.size() == 0) System.out.println("数据已空");
-                                else {
-                                    for (int i = 0; i < records.size(); ++i) {
-                                        Record r = records.get(i);
-                                        System.out.printf("%2d %-8s %8.2f %s%n",
-                                                i + 1, r.getType(), r.getAmount(), r.getNote());
-                                    }
+                            int id = Integer.parseInt(indexText);
+                            int targetIndex = -1;
+                            for (int i = 0; i < records.size(); ++i) {
+                                if (records.get(i).getId() == id) {
+                                    targetIndex = i;
+                                    break;
                                 }
                             }
+                            if (targetIndex == -1) {
+                                System.out.println("没有这个编号,请重新输入");
+                                continue;
+                            }
+                            records.remove(targetIndex);
+                            System.out.println("删除成功");
+                            if (records.size() == 0) System.out.println("数据已空");
+                            else {
+                                for (int i = 0; i < records.size(); ++i) {
+                                    Record r = records.get(i);
+                                    System.out.printf("%2d %-8s %8.2f %s%n",
+                                            r.getId(), r.getType(), r.getAmount(), r.getNote());
+                                }
+                            }
+
                             break;
                         } catch (NumberFormatException e) {
                             System.out.println("只能输入数字，请重新输入");

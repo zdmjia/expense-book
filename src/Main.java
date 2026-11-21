@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    static ArrayList<String> records = new ArrayList<>();
+    static final ArrayList<Record> records = new ArrayList<>();
 
     public static void main(String[] args) {
         Scanner inport = new Scanner(System.in);
@@ -34,12 +34,11 @@ public class Main {
                             break;
                         } catch (NumberFormatException e) {
                             System.out.println("金额必须是数字！");
-                            continue;
                         }
                     }
                     System.out.println("请输入备注：");
                     String note = inport.nextLine();
-                    records.add(type + "|" + amount + "|" + note);
+                    records.add(new Record(type, Double.parseDouble(amount), note));
                     System.out.println(records);
                     System.out.println("记账成功");
 
@@ -53,22 +52,19 @@ public class Main {
                     double total = 0;
 
                     for (int i = 0; i < records.size(); ++i) {
-                        String line = records.get(i);
-                        String[] parts = line.split("\\|");
-                        double money = Double.parseDouble(parts[1]);
-                        System.out.printf("%2d %-8s %8.2f %s%n",i+1,parts[0],money,parts[2]);
-                        String amountText = parts[1];
-                        total += Double.parseDouble(amountText);
+
+                        System.out.printf("%2d %-8s %8.2f %s%n",
+                                i + 1, records.get(i).getType(), records.get(i).getAmount(), records.get(i).getNote());
+                        total += records.get(i).getAmount();
                     }
                     System.out.printf("总金额：%.2f%n", total);
                     break;
                 case "3":
                     System.out.println("3 删除");
                     for (int i = 0; i < records.size(); ++i) {
-                        String line = records.get(i);
-                        String[] parts = line.split("\\|");
-                        double money = Double.parseDouble(parts[1]);
-                        System.out.printf("%2d %-8s %8.2f %s%n",i+1,parts[0],money,parts[2]);
+                        Record r = records.get(i);
+                        System.out.printf("%2d %-8s %8.2f %s%n",
+                                i + 1, r.getType(), r.getAmount(), r.getNote());
                     }
                     while (true) {
                         if (records.size() == 0) {
@@ -90,17 +86,15 @@ public class Main {
                                 if (records.size() == 0) System.out.println("数据已空");
                                 else {
                                     for (int i = 0; i < records.size(); ++i) {
-                                        String line = records.get(i);
-                                        String[] parts = line.split("\\|");
-                                        double money = Double.parseDouble(parts[1]);
-                                        System.out.printf("%2d %-8s %8.2f %s%n",i+1,parts[0],money,parts[2]);
+                                        Record r = records.get(i);
+                                        System.out.printf("%2d %-8s %8.2f %s%n",
+                                                i + 1, r.getType(), r.getAmount(), r.getNote());
                                     }
                                 }
                             }
                             break;
                         } catch (NumberFormatException e) {
                             System.out.println("只能输入数字，请重新输入");
-                            continue;
                         }
                     }
 

@@ -1,0 +1,32 @@
+package service;
+
+import model.Record;
+
+import java.util.ArrayList;
+
+public class RecordService {
+    private final ArrayList<Record> records = new ArrayList<>();
+
+    public void add(Record r) {
+        records.add(r);
+    }
+
+    public boolean deleteById(int id) {
+        int targetIndex = -1;
+        for (int i = 0; i < records.size(); ++i) {
+            if (records.get(i).getId() == id) {
+                targetIndex = i;
+                break;
+            }
+        }
+        if (targetIndex == -1) {
+            return false;
+        }
+        records.remove(targetIndex);
+        return true;
+    }
+
+    public ArrayList<Record> getAll() {
+        return records;
+    }
+}

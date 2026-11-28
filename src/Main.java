@@ -12,7 +12,7 @@ public class Main {
         for (int i = 0; i < all.size(); ++i) {
             Record r = all.get(i);
             System.out.printf("%2d %-8s %8.2f %s%n",
-                    r.getId(), r.getType(), r.getAmount(), r.getNote());
+                    r.getId(), r.getType(), r.getAmountFen()/100.0, r.getNote());
         }
     }
 
@@ -47,7 +47,7 @@ public class Main {
                     }
                     System.out.println("请输入备注：");
                     String note = inport.nextLine();
-                    service.add(new Record(type, Double.parseDouble(amount), note));
+                    service.add(new Record(type, (int)Math.round(Double.parseDouble(amount)*100), note));
                     printAll();
                     System.out.println("记账成功");
 
@@ -58,13 +58,13 @@ public class Main {
                         System.out.println("还没有账单");
                         break;
                     }
-                    double total = 0;
+                    int total = 0;
                     ArrayList<Record> all = service.getAll();
                     for (int i = 0; i < all.size(); ++i) {
-                         total += all.get(i).getAmount();
+                         total += all.get(i).getAmountFen();
                     }
                     printAll();
-                    System.out.printf("总金额：%.2f%n", total);
+                    System.out.printf("总金额：%.2f%n", total/100.0);
                     break;
                 case "3":
                     System.out.println("3 删除");

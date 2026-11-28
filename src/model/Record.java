@@ -4,13 +4,13 @@ public class Record {
     private static int nextId = 1;
     private  final  int id;
     private String type;
-    private double amount;
+    private int amountFen;
     private String note;
 
-    public Record(String type, double amount, String note) {
+    public Record( String type, int amountFen, String note) {
         this.id = nextId++;
         this.type = type;
-        this.amount = amount;
+        this.amountFen = amountFen;
         this.note = note;
     }
 
@@ -20,8 +20,8 @@ public class Record {
         return type;
     }
 
-    public double getAmount() {
-        return amount;
+    public int getAmountFen() {
+        return amountFen;
     }
 
     public String getNote() {
@@ -30,7 +30,7 @@ public class Record {
 
     @Override
     public String toString() {
-        return String.format("%2d [%s] %.2f元 %s",id, type,amount,note);
+        return String.format("%2d [%s] %.2f元 %s",id, type,amountFen/100.0,note);
     }
 }
 

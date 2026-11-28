@@ -3,3 +3,4 @@ out/
 
 # IDEA 个人配置，每个人电脑上不一样，不进仓库
 .idea/
+build-test/

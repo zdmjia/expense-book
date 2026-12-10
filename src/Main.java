@@ -1,6 +1,8 @@
 import model.Record;
 import service.RecordService;
+
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -12,28 +14,47 @@ public class Main {
         for (int i = 0; i < all.size(); ++i) {
             Record r = all.get(i);
             System.out.printf("%2d %-8s %8.2f %s %s%n",
-                    r.getId(), r.getType(), r.getAmountFen()/100.0, r.getNote(), r.getDate());
+                    r.getId(), r.getType(), r.getAmountFen() / 100.0, r.getNote(), r.getDate());
         }
     }
 
     public static void main(String[] args) {
-        Scanner inport = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
         while (true) {
             System.out.println("1 记一笔 ");
             System.out.println("2 查看全部");
             System.out.println("3 删除");
             System.out.println("4 退出");
 
-            String number = inport.nextLine();
+            String number = input.nextLine();
             switch (number) {
                 case "1":
                     System.out.println("1 记一笔");
+                    System.out.println("补记日期按1，顺记按回车");
+                    String judgment = input.nextLine();
+                    LocalDate nowDate = LocalDate.now();
+                    if (judgment.isEmpty()) {
+
+                    } else {
+                        while (true) {
+                            System.out.println("请输入日期：“例：1949-10-01”");
+                            String dateText = input.nextLine();                //dateText是输入的日期转格式的中间变量
+                            try {
+                                LocalDate dateText1 = LocalDate.parse(dateText);  //dateText1是要送进Record的date的日期，现在赋值当天日期为后面改写日期做准备
+                                nowDate = dateText1;
+                                break;
+                            }catch(DateTimeParseException e){
+                                System.out.println("日期格式错误");
+                            }
+                        }
+                    }
+
                     System.out.println("请输入类型：");
-                    String type = inport.nextLine();
+                    String type = input.nextLine();
                     String amount = "";
                     while (true) {
                         System.out.println("请输入金额：");
-                        amount = inport.nextLine();
+                        amount = input.nextLine();
                         try {
                             double value = Double.parseDouble(amount);   // 这回接住返回值
                             if (value < 0) {                             // ← 业务关：负数拦截
@@ -46,8 +67,8 @@ public class Main {
                         }
                     }
                     System.out.println("请输入备注：");
-                    String note = inport.nextLine();
-                    service.add(new Record(LocalDate.now(), type, (int)Math.round(Double.parseDouble(amount)*100), note));
+                    String note = input.nextLine();
+                    service.add(new Record(nowDate, type, (int) Math.round(Double.parseDouble(amount) * 100), note));
                     printAll();
                     System.out.println("记账成功");
 
@@ -61,10 +82,10 @@ public class Main {
                     int total = 0;
                     ArrayList<Record> all = service.getAll();
                     for (int i = 0; i < all.size(); ++i) {
-                         total += all.get(i).getAmountFen();
+                        total += all.get(i).getAmountFen();
                     }
                     printAll();
-                    System.out.printf("总金额：%.2f%n", total/100.0);
+                    System.out.printf("总金额：%.2f%n", total / 100.0);
                     break;
                 case "3":
                     System.out.println("3 删除");
@@ -75,11 +96,11 @@ public class Main {
                             break;
                         }
                         System.out.println("请输入要删除的编号：");
-                        String indexText = inport.nextLine();
+                        String indexText = input.nextLine();
 
                         try {
                             int id = Integer.parseInt(indexText);
-                            boolean ok =service.deleteById(id);
+                            boolean ok = service.deleteById(id);
 
                             if (ok) {
                                 System.out.println("删除成功");

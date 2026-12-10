@@ -1,6 +1,6 @@
 import model.Record;
 import service.RecordService;
-
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -47,7 +47,7 @@ public class Main {
                     }
                     System.out.println("请输入备注：");
                     String note = inport.nextLine();
-                    service.add(new Record(type, (int)Math.round(Double.parseDouble(amount)*100), note));
+                    service.add(new Record(LocalDate.now(), type, (int)Math.round(Double.parseDouble(amount)*100), note));
                     printAll();
                     System.out.println("记账成功");
 

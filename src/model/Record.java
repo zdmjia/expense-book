@@ -10,12 +10,12 @@ public class Record {
     private String note;
     private final LocalDate date;
 
-    public Record(String type, int amountFen, String note) {
+    public Record(LocalDate date, String type, int amountFen, String note) {
         this.id = nextId++;
         this.type = type;
         this.amountFen = amountFen;
         this.note = note;
-        this.date = LocalDate.now();
+        this.date = date;
     }
 
     public LocalDate getDate() {return date;}

@@ -11,8 +11,8 @@ public class Main {
         ArrayList<Record> all = service.getAll();
         for (int i = 0; i < all.size(); ++i) {
             Record r = all.get(i);
-            System.out.printf("%2d %-8s %8.2f %s%n",
-                    r.getId(), r.getType(), r.getAmountFen()/100.0, r.getNote());
+            System.out.printf("%2d %-8s %8.2f %s %s%n",
+                    r.getId(), r.getType(), r.getAmountFen()/100.0, r.getNote(), r.getDate());
         }
     }
 

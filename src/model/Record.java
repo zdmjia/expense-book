@@ -1,18 +1,24 @@
 package model;
 
+import java.time.LocalDate;
+
 public class Record {
     private static int nextId = 1;
-    private  final  int id;
+    private final int id;
     private String type;
     private int amountFen;
     private String note;
+    private final LocalDate date;
 
-    public Record( String type, int amountFen, String note) {
+    public Record(String type, int amountFen, String note) {
         this.id = nextId++;
         this.type = type;
         this.amountFen = amountFen;
         this.note = note;
+        this.date = LocalDate.now();
     }
+
+    public LocalDate getDate() {return date;}
 
     public int getId() {return id;}
 
@@ -30,7 +36,7 @@ public class Record {
 
     @Override
     public String toString() {
-        return String.format("%2d [%s] %.2f元 %s",id, type,amountFen/100.0,note);
+        return String.format("%2d [%s] %.2f元 %s", id, type, amountFen / 100.0, note);
     }
 }
 

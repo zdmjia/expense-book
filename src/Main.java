@@ -43,7 +43,7 @@ public class Main {
                                 LocalDate dateText1 = LocalDate.parse(dateText);  //dateText1是要送进Record的date的日期，现在赋值当天日期为后面改写日期做准备
                                 nowDate = dateText1;
                                 break;
-                            }catch(DateTimeParseException e){
+                            } catch (DateTimeParseException e) {
                                 System.out.println("日期格式错误");
                             }
                         }
@@ -79,13 +79,9 @@ public class Main {
                         System.out.println("还没有账单");
                         break;
                     }
-                    int total = 0;
                     ArrayList<Record> all = service.getAll();
-                    for (int i = 0; i < all.size(); ++i) {
-                        total += all.get(i).getAmountFen();
-                    }
                     printAll();
-                    System.out.printf("总金额：%.2f%n", total / 100.0);
+                    System.out.printf("总金额：%.2f%n", service.totalFen(all) / 100.0);
                     break;
                 case "3":
                     System.out.println("3 删除");

@@ -29,4 +29,11 @@ public class RecordService {
     public ArrayList<Record> getAll() {
         return records;
     }
+    public int totalFen(ArrayList<Record> list){
+        int total = 0;
+        for(int i = 0; i < list.size(); ++i){
+            total+=list.get(i).getAmountFen();
+        }
+        return total;
+    }
 }

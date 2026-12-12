@@ -30,23 +30,29 @@ public class Main {
             switch (number) {
                 case "1":
                     System.out.println("1 记一笔");
-                    System.out.println("补记日期按1，顺记按回车");
-                    String judgment = input.nextLine();
                     LocalDate nowDate = LocalDate.now();
-                    if (judgment.isEmpty()) {
+                    while (true) {
+                        System.out.println("补记日期按1，顺记按回车");
+                        String judgment = input.nextLine();
 
-                    } else {
-                        while (true) {
-                            System.out.println("请输入日期：“例：1949-10-01”");
-                            String dateText = input.nextLine();                //dateText是输入的日期转格式的中间变量
-                            try {
-                                LocalDate dateText1 = LocalDate.parse(dateText);  //dateText1是要送进Record的date的日期，现在赋值当天日期为后面改写日期做准备
-                                nowDate = dateText1;
-                                break;
-                            } catch (DateTimeParseException e) {
-                                System.out.println("日期格式错误");
-                            }
+                        if (judgment.isEmpty()) {
+                            break;
                         }
+                        if (judgment.equals("1")) {
+                            while (true) {
+                                try {
+                                    System.out.println("请输入日期：“例：1949-10-01”");
+                                    String dateText = input.nextLine();                //dateText是输入的日期转格式的中间变量
+                                    LocalDate dateText1 = LocalDate.parse(dateText);  //dateText1是要送进Record的date的日期，现在赋值当天日期为后面改写日期做准备
+                                    nowDate = dateText1;
+                                    break;
+                                } catch (DateTimeParseException e) {
+                                    System.out.println("日期格式错误");
+                                }
+                            }
+                            break;
+                        }
+                        System.out.println("只能输入 1 或直接回车");
                     }
 
                     System.out.println("请输入类型：");

@@ -4,6 +4,8 @@ import model.Record;
 
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RecordService {
     private final ArrayList<Record> records = new ArrayList<>();
@@ -45,5 +47,14 @@ public class RecordService {
             }
         }
         return monthList;
+    }
+    public HashMap<String ,Integer> sumByType(){
+        HashMap<String,Integer> everMount = new HashMap<>();//收集分解清单
+        for(int i = 0 ; i < records.size(); ++i){
+            String type = records.get(i).getType();
+           int old =  everMount.getOrDefault(type, 0);
+            everMount.put(type, old + records.get(i).getAmountFen());
+        }
+        return everMount;
     }
 }

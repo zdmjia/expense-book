@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Main {
@@ -26,6 +27,7 @@ public class Main {
             System.out.println("2 查看全部");
             System.out.println("3 删除");
             System.out.println("4 查看月账单");
+            System.out.println("5 分类统计");
 
             String number = input.nextLine();
             switch (number) {
@@ -145,6 +147,19 @@ public class Main {
                     } else {
                         printList(outputYearMonth);
                         System.out.printf("月合计：%.2f%n",service.totalFen(outputYearMonth)/100.0);
+                    }
+                    break;
+                case "5":
+                    System.out.println("5 分类统计：");
+                    HashMap<String,Integer> byType = service.sumByType();//接收出分类表，用于后面打印循环
+                    if(byType.isEmpty()){
+                        System.out.println("还没有账单");
+                        break;
+                    }
+                    else {
+                        for(String type1 :  byType.keySet()){
+                            System.out.printf("%-8s %.2f%n",type1,byType.get(type1)/100.0);
+                        }
                     }
                     break;
                 default:

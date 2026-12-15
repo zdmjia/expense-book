@@ -2,6 +2,7 @@ package service;
 
 import model.Record;
 
+import java.time.YearMonth;
 import java.util.ArrayList;
 
 public class RecordService {
@@ -35,5 +36,14 @@ public class RecordService {
             total+=list.get(i).getAmountFen();
         }
         return total;
+    }
+    public ArrayList<Record> filterByMonth(YearMonth month){
+        ArrayList<Record> monthList=new ArrayList<>() ;
+        for(int i = 0 ; i < records.size();++i){
+            if(YearMonth.from(records.get(i).getDate()).equals(month)){
+                monthList.add(records.get(i));
+            }
+        }
+        return monthList;
     }
 }

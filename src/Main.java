@@ -2,6 +2,7 @@ import model.Record;
 import service.RecordService;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -9,10 +10,9 @@ import java.util.Scanner;
 public class Main {
     static final RecordService service = new RecordService();
 
-    public static void printAll() {
-        ArrayList<Record> all = service.getAll();
-        for (int i = 0; i < all.size(); ++i) {
-            Record r = all.get(i);
+    public static void printList(ArrayList<Record> list) {
+        for (int i = 0; i < list.size(); ++i) {
+            Record r = list.get(i);
             System.out.printf("%2d %-8s %8.2f %s %s%n",
                     r.getId(), r.getType(), r.getAmountFen() / 100.0, r.getNote(), r.getDate());
         }
@@ -21,13 +21,17 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         while (true) {
+            System.out.println("0 退出");
             System.out.println("1 记一笔 ");
             System.out.println("2 查看全部");
             System.out.println("3 删除");
-            System.out.println("4 退出");
+            System.out.println("4 查看月账单");
 
             String number = input.nextLine();
             switch (number) {
+                case "0":
+                    System.out.println("0 退出");
+                    return;
                 case "1":
                     System.out.println("1 记一笔");
                     LocalDate nowDate = LocalDate.now();
@@ -75,7 +79,7 @@ public class Main {
                     System.out.println("请输入备注：");
                     String note = input.nextLine();
                     service.add(new Record(nowDate, type, (int) Math.round(Double.parseDouble(amount) * 100), note));
-                    printAll();
+                    printList(service.getAll());
                     System.out.println("记账成功");
 
                     break;
@@ -86,7 +90,7 @@ public class Main {
                         break;
                     }
                     ArrayList<Record> all = service.getAll();
-                    printAll();
+                    printList(service.getAll());
                     System.out.printf("总金额：%.2f%n", service.totalFen(all) / 100.0);
                     break;
                 case "3":
@@ -107,7 +111,7 @@ public class Main {
                             if (ok) {
                                 System.out.println("删除成功");
                                 if (service.getAll().isEmpty()) System.out.println("数据已空");
-                                else printAll();
+                                else printList(service.getAll());
                                 break;
                             }
                             System.out.println("没有这个编号,请重新输入");
@@ -121,8 +125,28 @@ public class Main {
 
                     break;
                 case "4":
-                    System.out.println("4 退出");
-                    return;
+                    System.out.println("4 查看月账单");
+                    YearMonth inputYearMonth;
+                    while (true) {
+                        try {
+                            System.out.println("请输入年月日期：例：1949-10");
+                            String yearMonth = input.nextLine();
+                            inputYearMonth = YearMonth.parse(yearMonth);  // 转化转化格式
+                            break;
+                        } catch (DateTimeParseException e) {
+                            System.out.println("格式错误！");
+                        }
+
+                    }
+                    ArrayList<Record> outputYearMonth = service.filterByMonth(inputYearMonth);
+                    if (outputYearMonth.isEmpty()) {
+                        System.out.println("这个月没有账单");
+                        break;
+                    } else {
+                        printList(outputYearMonth);
+                        System.out.printf("月合计：%.2f%n",service.totalFen(outputYearMonth)/100.0);
+                    }
+                    break;
                 default:
                     System.out.println("输入无效");
 

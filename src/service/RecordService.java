@@ -5,7 +5,6 @@ import model.Record;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
 
 public class RecordService {
     private final ArrayList<Record> records = new ArrayList<>();
@@ -57,4 +56,19 @@ public class RecordService {
         }
         return everMount;
     }
+        public HashMap<String , Double> ratioByType(){
+        HashMap<String , Integer> typeTotals = sumByType();
+        int total = totalFen(records);
+        HashMap<String, Double> ratios = new HashMap<>();
+        if(total==0){
+            for(String type:typeTotals.keySet()){
+                ratios.put(type, 0.0);
+            }
+            return ratios;
+        }
+        for(String type:typeTotals.keySet()){
+            ratios.put(type, typeTotals.get(type)*100.0/ total);
+        }
+        return ratios;
+        }
 }

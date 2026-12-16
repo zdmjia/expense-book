@@ -1,6 +1,5 @@
 import model.Record;
 import service.RecordService;
-
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
@@ -146,19 +145,22 @@ public class Main {
                         break;
                     } else {
                         printList(outputYearMonth);
-                        System.out.printf("月合计：%.2f%n",service.totalFen(outputYearMonth)/100.0);
+                        System.out.printf("月合计：%.2f%n", service.totalFen(outputYearMonth) / 100.0);
                     }
                     break;
                 case "5":
                     System.out.println("5 分类统计：");
-                    HashMap<String,Integer> byType = service.sumByType();//接收出分类表，用于后面打印循环
-                    if(byType.isEmpty()){
+                    HashMap<String, Integer> byType = service.sumByType();//接收出分类表，用于后面打印循环
+                    if (byType.isEmpty()) {
                         System.out.println("还没有账单");
                         break;
-                    }
-                    else {
-                        for(String type1 :  byType.keySet()){
-                            System.out.printf("%-8s %.2f%n",type1,byType.get(type1)/100.0);
+                    } else {
+                        HashMap<String, Double> ratioMap = service.ratioByType();
+                        for (String type1 : byType.keySet()) {
+                            System.out.printf("%-8s %8.2f %6.2f%%%n",
+                                    type1,
+                                    byType.get(type1) / 100.0,
+                                    ratioMap.get(type1));
                         }
                     }
                     break;

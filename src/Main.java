@@ -1,5 +1,6 @@
 import model.Record;
 import service.RecordService;
+
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
@@ -156,7 +157,9 @@ public class Main {
                         break;
                     } else {
                         HashMap<String, Double> ratioMap = service.ratioByType();
-                        for (String type1 : byType.keySet()) {
+                        ArrayList<String> typeList = new ArrayList<>(byType.keySet());
+                        typeList.sort((a,b)->byType.get(b)-byType.get(a));
+                        for (String type1 :typeList) {
                             System.out.printf("%-8s %8.2f %6.2f%%%n",
                                     type1,
                                     byType.get(type1) / 100.0,

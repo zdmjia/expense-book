@@ -28,7 +28,7 @@ public class Main {
             System.out.println("3 删除");
             System.out.println("4 查看月账单");
             System.out.println("5 分类统计");
-
+            System.out.println("6 极值与均值");
             String number = input.nextLine();
             switch (number) {
                 case "0":
@@ -158,14 +158,27 @@ public class Main {
                     } else {
                         HashMap<String, Double> ratioMap = service.ratioByType();
                         ArrayList<String> typeList = new ArrayList<>(byType.keySet());
-                        typeList.sort((a,b)->byType.get(b)-byType.get(a));
-                        for (String type1 :typeList) {
+                        typeList.sort((a, b) -> byType.get(b) - byType.get(a));
+                        for (String type1 : typeList) {
                             System.out.printf("%-8s %8.2f %6.2f%%%n",
                                     type1,
                                     byType.get(type1) / 100.0,
                                     ratioMap.get(type1));
                         }
                     }
+                    break;
+                case "6":
+                    System.out.println("6 极值与均值：");
+                    Record maxRecord = service.maxRecord();
+                    if (maxRecord == null) {
+                        System.out.println("还没有账单");
+                        break;
+                    }
+                    ArrayList<Record> maxList = new ArrayList<>();
+                    maxList.add(maxRecord);
+                    System.out.println("最贵的一笔：");
+                    printList(maxList);
+                    System.out.printf("平均每笔：%.2f%n", service.averageFen() / 100.0);
                     break;
                 default:
                     System.out.println("输入无效");

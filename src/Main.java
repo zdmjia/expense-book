@@ -14,8 +14,7 @@ public class Main {
     public static void printList(ArrayList<Record> list) {
         for (int i = 0; i < list.size(); ++i) {
             Record r = list.get(i);
-            System.out.printf("%2d %-8s %8.2f %s %s%n",
-                    r.getId(), r.getType(), r.getAmountFen() / 100.0, r.getNote(), r.getDate());
+            System.out.printf("%2d %-8s %8.2f %s %s%n", r.getId(), r.getType(), r.getAmountFen() / 100.0, r.getNote(), r.getDate());
         }
     }
 
@@ -29,6 +28,7 @@ public class Main {
             System.out.println("4 查看月账单");
             System.out.println("5 分类统计");
             System.out.println("6 极值与均值");
+            System.out.println("7 金额范围筛选");
             String number = input.nextLine();
             switch (number) {
                 case "0":
@@ -122,6 +122,7 @@ public class Main {
                         } catch (NumberFormatException e) {
                             System.out.println("只能输入数字，请重新输入");
                         }
+                        break;
                     }
 
 
@@ -160,10 +161,7 @@ public class Main {
                         ArrayList<String> typeList = new ArrayList<>(byType.keySet());
                         typeList.sort((a, b) -> byType.get(b) - byType.get(a));
                         for (String type1 : typeList) {
-                            System.out.printf("%-8s %8.2f %6.2f%%%n",
-                                    type1,
-                                    byType.get(type1) / 100.0,
-                                    ratioMap.get(type1));
+                            System.out.printf("%-8s %8.2f %6.2f%%%n", type1, byType.get(type1) / 100.0, ratioMap.get(type1));
                         }
                     }
                     break;
@@ -180,12 +178,60 @@ public class Main {
                     printList(maxList);
                     System.out.printf("平均每笔：%.2f%n", service.averageFen() / 100.0);
                     break;
+                case "7":
+                    System.out.println("7 金额范围筛选:");
+                    double min;
+                    double max;
+                    while (true) {
+                        while (true) {
+                            System.out.println("请输入最小值：");
+                            String minText = input.nextLine();
+                            try {
+                                min = Double.parseDouble(minText);
+                                if (min < 0) {
+                                    System.out.println("最小值不能是负数！");
+                                    continue;
+                                }
+                            } catch (NumberFormatException e) {
+                                System.out.println("金额必须是数字！！！");
+                                continue;
+                            }
+                            break;
+                        }
+                        while (true) {
+                            System.out.println("请输入最大值：");
+                            String maxText = input.nextLine();
+                            try {
+                                max = Double.parseDouble(maxText);
+                                if (max < 0) {
+                                    System.out.println("最大值不能是负数！");
+                                    continue;
+                                }
+                            } catch (NumberFormatException e) {
+                                System.out.println("金额必须是数字！！！");
+                                continue;
+                            }
+                            break;
+                        }
+                        if (min > max) {
+                            System.out.println("最小值不能大于最大值！请重新输入");
+                            continue;
+                        }
+                        break;
+                    }
+                    int minFen = (int) Math.round(min * 100);
+                    int maxFen = (int) Math.round(max * 100);
+                    ArrayList<Record> rangeList = service.filterByAmount(minFen, maxFen);
+                    if (rangeList.isEmpty()) {
+                        System.out.println("这个区间没有账单");
+                        break;
+                    }
+                    printList(rangeList);
+                    System.out.printf("共%d笔，区间合计%.2f元%n", rangeList.size(), service.totalFen(rangeList) / 100.0);
+                    break;
                 default:
                     System.out.println("输入无效");
-
             }
-
         }
-
     }
 }

@@ -50,6 +50,16 @@ public class RecordService {
         return monthList;
     }
 
+    public ArrayList<Record> filterByAmount(int minFen, int maxFen) {
+        ArrayList<Record> amountList = new ArrayList<>();
+        for (int i = 0; i < records.size(); ++i) {
+            if (records.get(i).getAmountFen() >= minFen && records.get(i).getAmountFen() <= maxFen) {
+                amountList.add(records.get(i));
+            }
+        }
+        return amountList;
+    }
+
     public HashMap<String, Integer> sumByType() {
         HashMap<String, Integer> everMount = new HashMap<>();//收集分解清单
         for (int i = 0; i < records.size(); ++i) {

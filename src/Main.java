@@ -1,6 +1,7 @@
 import model.Record;
 import service.RecordService;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
@@ -48,7 +49,7 @@ public class Main {
                             while (true) {
                                 try {
                                     System.out.println("请输入日期：“例：1949-10-01”");
-                                    String dateText = input.nextLine();                //dateText是输入的日期转格式的中间变量
+                                    String dateText = input.nextLine();//dateText是输入的日期转格式的中间变量
                                     LocalDate dateText1 = LocalDate.parse(dateText);  //dateText1是要送进Record的date的日期，现在赋值当天日期为后面改写日期做准备
                                     nowDate = dateText1;
                                     break;
@@ -71,6 +72,10 @@ public class Main {
                             double value = Double.parseDouble(amount);   // 这回接住返回值
                             if (value < 0) {                             // ← 业务关：负数拦截
                                 System.out.println("金额不能是负数！");
+                                continue;
+                            }
+                            if (new BigDecimal(amount).scale() > 2) {
+                                System.out.println("金额最多两位小数！");
                                 continue;
                             }
                             break;
@@ -192,6 +197,10 @@ public class Main {
                                     System.out.println("最小值不能是负数！");
                                     continue;
                                 }
+                                if (new BigDecimal(minText).scale() > 2) {
+                                    System.out.println("金额最多两位小数！");
+                                    continue;
+                                }
                             } catch (NumberFormatException e) {
                                 System.out.println("金额必须是数字！！！");
                                 continue;
@@ -205,6 +214,10 @@ public class Main {
                                 max = Double.parseDouble(maxText);
                                 if (max < 0) {
                                     System.out.println("最大值不能是负数！");
+                                    continue;
+                                }
+                                if (new BigDecimal(maxText).scale() > 2) {
+                                    System.out.println("金额最多两位小数！");
                                     continue;
                                 }
                             } catch (NumberFormatException e) {

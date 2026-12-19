@@ -122,15 +122,11 @@ public class Main {
                                 break;
                             }
                             System.out.println("没有这个编号,请重新输入");
-                            continue;
 
                         } catch (NumberFormatException e) {
                             System.out.println("只能输入数字，请重新输入");
                         }
-                        break;
                     }
-
-
                     break;
                 case "4":
                     System.out.println("4 查看月账单");
